@@ -1,6 +1,6 @@
 // The switches that break the fake services on purpose.
 import { setTimeout as sleep } from 'node:timers/promises';
-import { NORMAL_RESPONSE_MS, SLOW_RESPONSE_MS, TABLES } from './config.ts';
+import { REQUEST_TIMEOUT_MS, RESPONSE_MS, TABLES } from './config.ts';
 import { db } from './dynamo.ts';
 
 export type Service = 'payment' | 'inventory' | 'email';
@@ -8,7 +8,7 @@ export type Service = 'payment' | 'inventory' | 'email';
 /**
  * off:  works normally
  * fail: throws an error every time
- * slow: takes longer than the caller is willing to wait
+ * slow: takes so long that the request times out
  * die:  does the work, then kills the process before it can report back (once)
  */
 export type Mode = 'off' | 'fail' | 'slow' | 'die';
@@ -31,7 +31,11 @@ export async function runService<T>(service: Service, work: () => Promise<T>): P
   const mode = await getSwitch(service);
 
   if (mode === 'fail') throw new Error(`The ${service} service is down`);
-  await sleep(mode === 'slow' ? SLOW_RESPONSE_MS : NORMAL_RESPONSE_MS);
+  if (mode === 'slow') {
+    await sleep(REQUEST_TIMEOUT_MS);
+    throw new Error(`The ${service} service took too long to answer`);
+  }
+  await sleep(RESPONSE_MS);
 
   const result = await work();
 

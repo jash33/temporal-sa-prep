@@ -1,0 +1,15 @@
+{
+  "name": "kafka-events",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "services": "node --env-file-if-exists=../../.env src/services.ts",
+    "redrive": "node --env-file-if-exists=../../.env src/redrive.ts"
+  },
+  "dependencies": {
+    "shared": "workspace:*"
+  }
+}

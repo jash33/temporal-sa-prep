@@ -13,5 +13,7 @@ export const ORDER_PRICE = 40;
 export const REVIEW_TIMEOUT_SECONDS = 5 * 60;
 
 /** How long a fake service takes to answer. */
-export const NORMAL_RESPONSE_MS = 1_000;
-export const SLOW_RESPONSE_MS = 15_000;
+export const RESPONSE_MS = 1_000;
+
+/** How long we wait for a slow service before giving up on the request. */
+export const REQUEST_TIMEOUT_MS = 10_000;

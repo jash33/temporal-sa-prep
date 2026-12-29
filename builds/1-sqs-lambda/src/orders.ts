@@ -1,12 +1,12 @@
 // What the shop does: place an order and review it. The web server calls this.
-import { randomBytes } from 'node:crypto';
 import { REVIEW_TIMEOUT_SECONDS } from 'shared/config';
+import { newOrderId } from 'shared/order-id';
 import type { Decision, OrderProcess } from 'shared/order-process';
 import { sendStep } from './queue.ts';
 import { createOrder, listOrders, moveOrder } from './status-table.ts';
 
 async function placeOrder(): Promise<string> {
-  const orderId = `order-${randomBytes(3).toString('hex')}`;
+  const orderId = newOrderId();
 
   await createOrder(orderId);
   // A crash here leaves an order that never times out.
@@ -23,4 +23,6 @@ async function reviewOrder(orderId: string, decision: Decision): Promise<boolean
   return approved;
 }
 
-export const sqsLambda: OrderProcess = { placeOrder, reviewOrder, listOrders };
+const repeatApproval = (orderId: string) => sendStep('chargeCard', orderId);
+
+export const sqsLambda: OrderProcess = { placeOrder, reviewOrder, listOrders, repeatApproval };

@@ -5,11 +5,7 @@
   "exports": {
     "./*": "./src/*.ts"
   },
-  "scripts": {
-    "order": "node --env-file-if-exists=../../.env src/cli.ts"
-  },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "catalog:",
     "@aws-sdk/client-sqs": "catalog:",
     "shared": "workspace:*"
   },
