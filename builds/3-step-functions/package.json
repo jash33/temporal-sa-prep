@@ -1,0 +1,12 @@
+{
+  "name": "step-functions",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sfn": "catalog:",
+    "shared": "workspace:*"
+  }
+}
