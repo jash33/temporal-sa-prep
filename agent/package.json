@@ -1,0 +1,12 @@
+{
+  "name": "agent",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@temporalio/client": "catalog:",
+    "@temporalio/worker": "catalog:",
+    "@temporalio/workflow": "catalog:",
+    "openai": "^7.82.0",
+    "shared": "workspace:*"
+  }
+}
