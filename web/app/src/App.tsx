@@ -27,11 +27,21 @@ export function App() {
   }, [run]);
 
   useEffect(() => {
-    const refresh = async () => setState(await api.getPageState(build));
-    void refresh().catch((error: Error) => setError(error.message));
+    let current = true; // Ignore answers that arrive after switching builds.
+    setState(undefined);
+    setError(undefined);
 
-    const timer = setInterval(() => void refresh().catch(console.error), REFRESH_MS);
-    return () => clearInterval(timer);
+    const refresh = async () => {
+      const latest = await api.getPageState(build);
+      if (current) setState(latest);
+    };
+    refresh().catch((error: Error) => setError(error.message));
+    const timer = setInterval(() => refresh().catch(console.error), REFRESH_MS);
+
+    return () => {
+      current = false;
+      clearInterval(timer);
+    };
   }, [build]);
 
   return (

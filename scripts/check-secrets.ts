@@ -7,6 +7,7 @@ const SECRETS = {
   'AWS secret key': /aws_?(secret_?access_?key|session_?token)["']?\s*[:=]\s*["']?[\w/+=]{40}/i,
   'AWS account number': /arn:aws[\w-]*:[\w-]*:[\w-]*:\d{12}:/,
   'Temporal API key or other JWT': /\beyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{10,}/,
+  'OpenAI API key': /\bsk-[\w-]{20,}/,
   'GitHub token': /\b(gh[pousr]_\w{36}|github_pat_\w{40,})/,
   'Private key': /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
 };

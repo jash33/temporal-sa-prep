@@ -9,8 +9,10 @@
   "dependencies": {
     "aws-cdk-lib": "2.279.0",
     "constructs": "^10.8.1",
+    "kafka-events": "workspace:*",
     "shared": "workspace:*",
-    "sqs-lambda": "workspace:*"
+    "sqs-lambda": "workspace:*",
+    "step-functions": "workspace:*"
   },
   "devDependencies": {
     "aws-cdk": "2.1150.0"

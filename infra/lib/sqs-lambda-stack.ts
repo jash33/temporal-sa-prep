@@ -1,17 +1,11 @@
 // Stage 1: one queue of steps, one Lambda that runs them, and a status table.
-import { Duration, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
-import { Runtime } from 'aws-cdk-lib/aws-lambda';
+import { Duration, Stack, type StackProps } from 'aws-cdk-lib';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
-import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
-import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { Queue } from 'aws-cdk-lib/aws-sqs';
 import type { Construct } from 'constructs';
-import path from 'node:path';
 import { ORDERS_TABLE, STEPS_QUEUE } from 'sqs-lambda/names';
 import { createTable, type SharedStack } from './shared-stack.ts';
-
-const WORKER_NAME = 'sa-prep-sqs-lambda-worker';
-const WORKER_CODE = path.join(import.meta.dirname, '../../builds/1-sqs-lambda/src/worker.ts');
+import { createWorker } from './worker-function.ts';
 
 interface SqsLambdaStackProps extends StackProps {
   shared: SharedStack;
@@ -36,18 +30,7 @@ export class SqsLambdaStack extends Stack {
       deadLetterQueue: { queue: deadLetters, maxReceiveCount: 3 },
     });
 
-    const worker = new NodejsFunction(this, 'Worker', {
-      functionName: WORKER_NAME,
-      entry: WORKER_CODE,
-      runtime: Runtime.NODEJS_24_X,
-      memorySize: 256,
-      timeout: Duration.seconds(10),
-      logGroup: new LogGroup(this, 'WorkerLogs', {
-        logGroupName: `/aws/lambda/${WORKER_NAME}`,
-        retention: RetentionDays.ONE_WEEK,
-        removalPolicy: RemovalPolicy.DESTROY,
-      }),
-    });
+    const worker = createWorker(this, 'sa-prep-sqs-lambda-worker', '1-sqs-lambda/src/worker.ts');
     worker.addEventSource(new SqsEventSource(steps, { batchSize: 1 }));
 
     orders.grantReadWriteData(worker);

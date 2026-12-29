@@ -11,7 +11,10 @@
   "dependencies": {
     "@hono/node-server": "^2.1.12",
     "hono": "^5.0.3",
+    "kafka-events": "workspace:*",
     "shared": "workspace:*",
-    "sqs-lambda": "workspace:*"
+    "sqs-lambda": "workspace:*",
+    "step-functions": "workspace:*",
+    "temporal-orders": "workspace:*"
   }
 }

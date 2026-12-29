@@ -25,7 +25,15 @@ export function OrderTable({ orders, onReview }: Props) {
       <tbody>
         {orders.map((order) => (
           <tr key={order.orderId}>
-            <td>{order.orderId}</td>
+            <td>
+              {order.link ? (
+                <a href={order.link} target="_blank" rel="noreferrer">
+                  {order.orderId}
+                </a>
+              ) : (
+                order.orderId
+              )}
+            </td>
             <td>{new Date(order.placedAt).toLocaleTimeString()}</td>
             <td>{order.status}</td>
             <Count value={order.charges} />

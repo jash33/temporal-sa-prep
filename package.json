@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "prepare": "vp config",
-    "dev": "vp run -r --parallel dev"
+    "dev": "vp run -r --parallel dev",
+    "order": "node --env-file-if-exists=.env web/server/src/cli.ts"
   },
   "devDependencies": {
     "@types/node": "catalog:",
