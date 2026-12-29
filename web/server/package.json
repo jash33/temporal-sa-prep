@@ -1,0 +1,17 @@
+{
+  "name": "web-server",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./page-state": "./src/page-state.ts"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env src/index.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.12",
+    "hono": "^5.0.3",
+    "shared": "workspace:*",
+    "sqs-lambda": "workspace:*"
+  }
+}

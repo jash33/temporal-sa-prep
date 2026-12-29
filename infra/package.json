@@ -1,0 +1,18 @@
+{
+  "name": "infra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "node --env-file-if-exists=../.env node_modules/aws-cdk/bin/cdk deploy",
+    "destroy": "node --env-file-if-exists=../.env node_modules/aws-cdk/bin/cdk destroy --force"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.279.0",
+    "constructs": "^10.8.1",
+    "shared": "workspace:*",
+    "sqs-lambda": "workspace:*"
+  },
+  "devDependencies": {
+    "aws-cdk": "2.1150.0"
+  }
+}

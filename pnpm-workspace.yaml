@@ -1,0 +1,18 @@
+packages:
+  - shared
+  - builds/*
+  - web/*
+  - infra
+
+catalog:
+  '@aws-sdk/client-dynamodb': ^3.1049.0
+  '@aws-sdk/client-sqs': ^3.1049.0
+  '@aws-sdk/lib-dynamodb': ^3.1049.0
+  '@types/node': ^24.0.0
+
+# Vite+ ships its own Vite. This makes plugins use that copy too.
+overrides:
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000
+
+onlyBuiltDependencies:
+  - esbuild
